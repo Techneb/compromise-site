@@ -63,7 +63,7 @@ layout: null
       <div class="phone">
         <div class="screen" role="img" aria-label="Illustration de l’app : une carte avec trois amis et un point de rendez-vous, et une liste d’adresses où Nino, Léa et toi mettez chacun environ 18 minutes.">
           <!-- Screenshot slot: img/fr/meet.jpg, 400 × 869 -->
-          <img class="shot" src="/img/fr/meet.jpg" width="400" height="869" alt="Compromise : la carte, le départ de chacun, et les adresses classées" onload="this.parentNode.setAttribute('aria-label', this.alt)" onerror="this.remove()">
+          <img class="shot" src="/img/fr/meet.jpg" width="400" height="869" alt="Compromise : la carte, le trajet de chacun, et l’adresse la plus équitable ouverte, avec le temps de chacun" onload="this.parentNode.setAttribute('aria-label', this.alt)" onerror="this.remove()">
           <div class="island"></div>
           <svg class="map" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="300" height="640" fill="var(--map)"/>
@@ -209,8 +209,8 @@ layout: null
         </ul>
       </div>
       <div class="visual" id="shot-sun">
-        <!-- Screenshot slot: img/fr/sun.jpg, 620 × 1347; the ring marks the sun button; the gold captions are baked in -->
-        <div class="phone"><div class="screen"><div class="island"></div><img class="shot" src="/img/fr/sun.jpg" width="620" height="1347" alt="Le filtre soleil activé : chaque adresse dit jusqu’à quand sa terrasse est au soleil" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="sun-ring" aria-hidden="true"></span></div></div>
+        <!-- Screenshot slot: img/fr/sun.jpg, 620 × 1347; the ring marks the first spot’s sun badge; the gold captions are baked in -->
+        <div class="phone"><div class="screen"><div class="island"></div><img class="shot" src="/img/fr/sun.jpg" width="620" height="1347" alt="Le filtre soleil activé : chaque adresse dit jusqu’à quand sa terrasse est au soleil" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="sun-ring" style="left: 77.8%; width: 31.1%" aria-hidden="true"></span></div></div>
         <div class="panel mini" role="img" aria-label="Illustration : une carte avec des terrasses au soleil, la meilleure adresse au soleil jusqu’à 18:40, et l’interrupteur Terrasse au soleil activé.">
 <svg class="snip" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="var(--map)"/>
 <path d="M-10 104 C 60 84, 120 128, 190 100 S 290 70, 320 86" stroke="var(--water)" stroke-width="16" fill="none"/>

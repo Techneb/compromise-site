@@ -26,6 +26,8 @@ gem install jekyll
 jekyll serve
 ```
 
+On a Mac, the system Ruby is too old for Jekyll: install Ruby with Homebrew (`brew install ruby`) and put `/opt/homebrew/opt/ruby/bin` and its gems' `bin` folder first in your `PATH`.
+
 Then open http://localhost:4000.
 
 ## Tests

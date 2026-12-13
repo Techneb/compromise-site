@@ -94,6 +94,8 @@ button { width: 100%; min-height: 52px; border: 0; border-radius: 16px; backgrou
 button:disabled { background: var(--hair); color: var(--muted); cursor: default; }
 .sent { font-weight: 650; color: var(--tint); text-align: center; }
 .sent:empty { display: none; }
+.get-app { text-align: center; margin-top: 16px; }
+.get-app a { font-weight: 650; color: var(--tint); }
 
 .note { padding: 24px; border-radius: 20px; background: var(--surface); }
 .note h1 { font-size: clamp(22px, 4.6vw, 28px); line-height: 1.25; }
@@ -174,6 +176,10 @@ footer a { color: var(--muted); }
         <p id="relayed-again" class="hint" style="margin-top: 8px; text-align: center" hidden>{{ page.join_again }}</p>
       </div>
       <p id="sent" class="sent" role="status"></p>
+      <div id="get-app" class="get-app" hidden>
+        <a href="{{ site.app_store_url }}">{{ page.join_get_app }}</a>
+        <p class="hint" style="margin-top: 4px">{{ page.join_get_app_hint }}</p>
+      </div>
       <div id="manual" hidden>
         <label class="label" for="link">{{ page.join_link_label }}</label>
         <input type="text" id="link" readonly>
@@ -214,6 +220,7 @@ footer a { color: var(--muted); }
   var sendBox = document.getElementById("send-box");
   var relayedTo = document.getElementById("relayed-to");
   var relayedAgain = document.getElementById("relayed-again");
+  var getApp = document.getElementById("get-app");
   var SENT_TO = {{ page.join_sent | jsonify }}, NOT_RELAYED = {{ page.join_failed | jsonify }};
   // With r= Send sends, so the lede and the hint under it say so; without, the link goes back by hand.
   var LEDE = {{ page.join_lede | jsonify }}, LEDE_RELAY = {{ page.join_lede_relay | jsonify }};
@@ -431,6 +438,7 @@ footer a { color: var(--muted); }
         sendBox.hidden = true;
         relayedTo.textContent = named(SENT_TO);
         relayedAgain.hidden = false;
+        offerApp();
       } else {
         error.textContent = named(NOT_RELAYED);
         share(url);
@@ -438,8 +446,16 @@ footer a { color: var(--muted); }
     });
   });
 
+  // Sent, on an iPhone or iPad, for an invite with a group (g=): the app follows the group live once the
+  // invite is opened again in it (owner, 2026-12-13). Android and computers have no app.
+  function offerApp() {
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (apple && /[#&]g=/.test(location.hash)) getApp.hidden = false;
+  }
+
   // Send back, as before the relay: the share sheet, else the clipboard, else the link to copy.
   function share(url) {
+    offerApp();
     if (navigator.share) {
       navigator.share({ url: url }).catch(function (e) {
         if (!e || e.name !== "AbortError") copy(url);

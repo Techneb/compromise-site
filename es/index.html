@@ -61,9 +61,9 @@ layout: null
     <div>
       <div class="devices" data-device="iphone">
       <div class="phone">
-        <div class="screen" role="img" aria-label="Ilustración de la app: un mapa con tres amigos y un punto de encuentro, y una lista de lugares a los que Nino, Léa y tú tardáis unos 18 minutos cada uno.">
+        <div class="screen" role="img" aria-label="Ilustración de la app: un mapa con tres amigos y un punto de encuentro, y una lista de sitios a los que Nino, Léa y tú tardáis unos 18 minutos cada uno.">
           <!-- Screenshot slot: img/es/meet.jpg, 400 × 869 -->
-          <img class="shot" src="/img/es/meet.jpg" width="400" height="869" alt="Compromise: el mapa, el trayecto de cada uno y el lugar más justo abierto, con el tiempo de cada persona" onload="this.parentNode.setAttribute('aria-label', this.alt)" onerror="this.remove()">
+          <img class="shot" src="/img/es/meet.jpg" width="400" height="869" alt="Compromise: el mapa, el trayecto de cada uno y el sitio más justo abierto, con el tiempo de cada persona" onload="this.parentNode.setAttribute('aria-label', this.alt)" onerror="this.remove()">
           <div class="island"></div>
           <svg class="map" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="300" height="640" fill="var(--map)"/>
@@ -114,7 +114,7 @@ layout: null
           </div>
         </div>
       </div>
-      <div class="ipad"><div class="ipad-screen"><img class="shot" loading="lazy" src="/img/es/meet-ipad.jpg" alt="Compromise en iPad: los lugares a la izquierda y la ruta de cada uno en el mapa" width="800" height="1066"></div></div>
+      <div class="ipad"><div class="ipad-screen"><img class="shot" loading="lazy" src="/img/es/meet-ipad.jpg" alt="Compromise en iPad: los sitios a la izquierda y la ruta de cada uno en el mapa" width="800" height="1066"></div></div>
       </div>
       <div class="device-switch" role="group" aria-label="Dispositivo" hidden><button type="button" data-device="iphone" aria-pressed="true" aria-label="iPhone" title="iPhone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" data-device="ipad" aria-pressed="false" aria-label="iPad" title="iPad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="17" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 17.7h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       <script>{const s=document.querySelector(".device-switch"),d=document.querySelector(".devices");s.hidden=false;s.addEventListener("click",(e)=>{const b=e.target.closest("button");if(!b)return;d.dataset.device=b.dataset.device;for(const x of s.querySelectorAll("button"))x.setAttribute("aria-pressed",x===b);});}</script>
@@ -127,12 +127,12 @@ layout: null
   <section id="how" aria-labelledby="how-title">
     <div class="section-head">
       <p class="kicker">Cómo funciona</p>
-      <h2 id="how-title">Tres toques y un lugar que os va bien a todos.</h2>
+      <h2 id="how-title">Tres toques y un sitio que os va bien a todos.</h2>
     </div>
     <ol class="steps">
       <li><img class="step-shot" src="/img/es/how-1.jpg" alt="Cuatro personas, cada una con su punto de partida, y botones para añadir a alguien o invitar a amigos" width="600" height="532" loading="lazy"><h3>Añade a todos</h3><p>Empieza desde donde estás y añade a tus amigos o <strong>invítalos con un enlace</strong>. Dos personas o un grupo entero, cada uno con su punto de partida.</p></li>
-      <li><img class="step-shot" src="/img/es/how-2.jpg" alt="La forma de moverse y el tiempo de trayecto de cada uno hasta un lugar" width="600" height="532" loading="lazy"><h3>Di cómo va cada uno</h3><p>Una va andando, otro en metro, otra en bici. Cada trayecto se calcula según <strong>cómo se mueve de verdad esa persona</strong>.</p></li>
-      <li><img class="step-shot" src="/img/es/how-3.jpg" alt="Los lugares ordenados para los mismos cuatro amigos, con el tiempo de trayecto de cada uno" width="600" height="532" loading="lazy"><h3>Elige entre los lugares más justos</h3><p>Ordena los bares, cafeterías y restaurantes para que <strong>el trayecto más largo sea lo más corto posible</strong>, o para que <strong>vuestros tiempos se parezcan lo más posible</strong>. Abre la ruta o comparte el lugar con un toque.</p></li>
+      <li><img class="step-shot" src="/img/es/how-2.jpg" alt="La forma de moverse y el tiempo de trayecto de cada uno hasta un sitio" width="600" height="532" loading="lazy"><h3>Di cómo va cada uno</h3><p>Una va andando, otro en metro, otra en bici. Cada trayecto se calcula según <strong>cómo se mueve de verdad esa persona</strong>.</p></li>
+      <li><img class="step-shot" src="/img/es/how-3.jpg" alt="Los sitios ordenados para los mismos cuatro amigos, con el tiempo de trayecto de cada uno" width="600" height="532" loading="lazy"><h3>Elige entre los sitios más justos</h3><p>Ordena los bares, cafeterías y restaurantes para que <strong>el trayecto más largo sea lo más corto posible</strong>, o para que <strong>vuestros tiempos se parezcan lo más posible</strong>. Abre la ruta o comparte el sitio con un toque.</p></li>
     </ol>
   </section>
 
@@ -140,7 +140,7 @@ layout: null
     <div class="feature">
       <div class="copy">
         <p class="kicker">Justo se mide en minutos</p>
-        <h2 id="fair-title">El centro del mapa casi nunca es el lugar justo.</h2>
+        <h2 id="fair-title">El centro del mapa casi nunca es el sitio justo.</h2>
         <p>Un punto a medio camino entre dos direcciones puede ser un paseo corto para uno y un viaje largo para el otro. <span class="brand-word">Compromise</span> compara <strong>los tiempos de trayecto reales</strong>, para que nadie se pase la tarde de camino.</p>
         <ul>
           <li><span>A pie, en transporte público, en coche o en bici: <strong>cada uno a su manera</strong>.</span></li>
@@ -149,7 +149,7 @@ layout: null
         </ul>
       </div>
       <div>
-        <div class="panel compare" role="img" aria-label="Ejemplo: el punto a medio camino en el mapa supone 35 minutos para uno y 12 para el otro; el lugar que elige Compromise, 18 y 22 minutos.">
+        <div class="panel compare" role="img" aria-label="Ejemplo: el punto a medio camino en el mapa supone 35 minutos para uno y 12 para el otro; el sitio que elige Compromise, 18 y 22 minutos.">
           <div class="compare-row">
             <div class="compare-title">A medio camino en el mapa <span>ejemplo</span></div>
             <div class="cbar"><span>Nino</span><span class="track"><span class="fill" style="width: 88%; background: var(--p2)"></span></span><b>35 min</b></div>
@@ -157,7 +157,7 @@ layout: null
             <p class="verdict bad">Trayecto más largo: 35 min</p>
           </div>
           <div class="compare-row">
-            <div class="compare-title"><b>El lugar que elige <b class="brand-word">Compromise</b></b></div>
+            <div class="compare-title"><b>El sitio que elige <b class="brand-word">Compromise</b></b></div>
             <div class="cbar"><span>Nino</span><span class="track"><span class="fill" style="width: 45%; background: var(--p2)"></span></span><b>18 min</b></div>
             <div class="cbar"><span>Léa</span><span class="track"><span class="fill" style="width: 55%; background: var(--p3)"></span></span><b>22 min</b></div>
             <p class="verdict good">Trayecto más largo: 22 min</p>
@@ -176,7 +176,7 @@ layout: null
         <ul>
           <li><span><strong>Sin cuentas que crear</strong>, ni para ti ni para tus amigos.</span></li>
           <li><span>Tu teléfono te avisa <strong>cuando un amigo se une al grupo</strong>.</span></li>
-          <li><span>¿Cambio de planes? Los lugares <strong>se actualizan para todos</strong>.</span></li>
+          <li><span>¿Cambio de planes? Los sitios <strong>se actualizan para todos</strong>.</span></li>
           <li><span>Un grupo termina solo <strong>tras dos días sin cambios</strong>.</span></li>
         </ul>
       </div>
@@ -201,17 +201,17 @@ layout: null
       <div class="copy">
         <p class="kicker">Terrazas al sol</p>
         <h2 id="sun-title">Una terraza aún al sol cuando llegáis todos.</h2>
-        <p>Activa «Terraza al sol» y Compromise se queda con los lugares cuya terraza <strong>seguirá al sol cuando hayáis llegado todos</strong>, y te dice <strong>hasta cuándo</strong>. Si hace demasiado calor, pide sombra.</p>
+        <p>Activa «Terraza al sol» y Compromise se queda con los sitios cuya terraza <strong>seguirá al sol cuando hayáis llegado todos</strong>, y te dice <strong>hasta cuándo</strong>. Si hace demasiado calor, pide sombra.</p>
         <ul>
-          <li>«Al sol hasta las 18:40» en cada lugar.</li>
+          <li>«Al sol hasta las 18:40» en cada sitio.</li>
           <li><span><strong>Las azoteas</strong> también cuentan.</span></li>
           <li><span>Disponible en <strong>más de 450 ciudades</strong>.</span></li>
         </ul>
       </div>
       <div class="visual" id="shot-sun">
         <!-- Screenshot slot: img/es/sun.jpg, 620 × 1347; the ring marks the first spot’s sun badge; the gold captions are baked in -->
-        <div class="phone"><div class="screen"><div class="island"></div><img class="shot" src="/img/es/sun.jpg" width="620" height="1347" alt="El filtro de sol activado: cada lugar dice hasta cuándo tiene sol su terraza" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="sun-ring" style="left: 72.1%; width: 42.6%" aria-hidden="true"></span></div></div>
-        <div class="panel mini" role="img" aria-label="Ilustración: un mapa con terrazas al sol, el mejor lugar al sol hasta las 18:40 y el interruptor Terraza al sol activado.">
+        <div class="phone"><div class="screen"><div class="island"></div><img class="shot" src="/img/es/sun.jpg" width="620" height="1347" alt="El filtro de sol activado: cada sitio dice hasta cuándo tiene sol su terraza" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="sun-ring" style="left: 72.1%; width: 42.6%" aria-hidden="true"></span></div></div>
+        <div class="panel mini" role="img" aria-label="Ilustración: un mapa con terrazas al sol, el mejor sitio al sol hasta las 18:40 y el interruptor Terraza al sol activado.">
 <svg class="snip" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="var(--map)"/>
 <path d="M-10 104 C 60 84, 120 128, 190 100 S 290 70, 320 86" stroke="var(--water)" stroke-width="16" fill="none"/>
 <rect x="196" y="16" width="64" height="40" rx="8" fill="var(--park)"/>
@@ -234,12 +234,12 @@ layout: null
     </div>
     <div class="grid4">
       <div class="tile">
-        <img class="tile-shot" src="/img/es/tile-1.jpg" alt="El menú de tipos de lugar, de comer y beber al aire libre" width="560" height="350" loading="lazy">
+        <img class="tile-shot" src="/img/es/tile-1.jpg" alt="El menú de tipos de sitio, de comer y beber al aire libre" width="560" height="350" loading="lazy">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>
-        <h3>38 tipos de lugares</h3><p>Bares, cafeterías, restaurantes, cines, museos, parques y más, y ves <strong>cuáles estarán abiertos cuando lleguéis</strong>.</p>
+        <h3>38 tipos de sitios</h3><p>Bares, cafeterías, restaurantes, cines, museos, parques y más, y ves <strong>cuáles estarán abiertos cuando lleguéis</strong>.</p>
       </div>
       <div class="tile">
-        <img class="tile-shot" src="/img/es/tile-lines.jpg" alt="Los tiempos de trayecto a un lugar, con el número de la línea que hay que coger en el trayecto" width="560" height="350" loading="lazy">
+        <img class="tile-shot" src="/img/es/tile-lines.jpg" alt="Los tiempos de trayecto a un sitio, con el número de la línea que hay que coger en el trayecto" width="560" height="350" loading="lazy">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="12" rx="3"/><path d="M6 11h12M9 2.5h6M12 2.5V5M9.5 14h.01M14.5 14h.01M9 17l-2 4M15 17l2 4"/></svg>
         <h3>Qué línea coger</h3><p>En transporte público, <strong>cada trayecto os dice qué líneas coger</strong>, del metro al autobús.</p>
       </div>

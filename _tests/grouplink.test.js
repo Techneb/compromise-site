@@ -136,6 +136,14 @@ assert.deepStrictEqual(invite.relay.key, bytes(100, 32));
   .forEach((bad) => refused("v=1&k=invite&n=Nino&r=" + bad, "badField"));
 refused("v=1&k=invite&n=Nino&r=" + r.slice(0, 21) + "=" + r.slice(22), "malformed");
 refused("v=1&k=reply&m=walk&a=Bercy&r=" + r, "badField");
+// B1: the spots carry the box too, and stand for an invite from their first name; none without it.
+const spots = G.read(spotLink + "&r=" + r);
+assert.deepStrictEqual(spots.relay.key, bytes(100, 32));
+assert.strictEqual(G.inviteFor(spots), "v=1&k=invite&n=Nino&r=" + r);
+assert.strictEqual(G.inviteFor(G.read(spotLink)), null);
+assert.strictEqual("relay" in G.read(spotLink), false, "old spots without r");
+assert.strictEqual(G.inviteFor(G.read("v=1&k=pick&w=L%C3%A9a%2C%20Jr,Nino&s1=Spot&p1=1,2&t1=5,7&r=" + r)), "v=1&k=invite&n=L%C3%A9a%2C%20Jr&r=" + r);
+refused(spotLink + "&r=" + r + "A", "badField");
 
 // The vote (GROUP_SYNC.md §4.4): b=<id>,<kind>,…: 2 to 4 kinds on an invite, 1 to 4 on a reply, each percent-encoded;
 // the codec checks the shape only. The same cases as GroupLinkTests' vote fixtures.

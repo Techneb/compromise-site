@@ -74,6 +74,8 @@ header { display: grid; gap: 12px; }
 .directions { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 14px; background: color-mix(in srgb, var(--p1) 14%, transparent); color: var(--fg); font-weight: 600; text-decoration: none; }
 
 .note { padding: 24px; border-radius: 20px; background: var(--surface); }
+.ask { display: grid; gap: 10px; }
+.ask p { color: var(--muted); font-size: 16px; }
 .note h1 { font-size: clamp(22px, 4.6vw, 28px); line-height: 1.25; }
 
 footer { padding-block: 40px 56px; border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 15px; color: var(--muted); }
@@ -106,6 +108,11 @@ footer a { color: var(--muted); }
         <h1 id="title"></h1>
         <p class="lede">{{ page.spots_lede }}</p>
       </header>
+      <section id="ask" class="note ask" aria-labelledby="ask-title" hidden>
+        <h2 id="ask-title">{{ page.spots_ask }}</h2>
+        <p id="ask-hint"></p>
+        <a id="ask-go" class="directions">{{ page.spots_ask_go }}</a>
+      </section>
       <ol id="spots" class="spots"></ol>
     </div>
 
@@ -130,6 +137,7 @@ footer a { color: var(--muted); }
   var TIMES = {{ page.spots_times_label | jsonify }}, MINUTES = {{ page.spots_minutes | jsonify }};
   var DIRECTIONS = {{ page.spots_directions | jsonify }}, DIRECTIONS_TO = {{ page.spots_directions_to | jsonify }};
   var OPEN = {{ page.spots_open | jsonify }}, OPEN_NAMED = {{ page.spots_open_named | jsonify }};
+  var ASK_HINT = {{ page.spots_ask_hint | jsonify }}, JOIN = {{ page.spots_join | jsonify }};
   function fill(text, value) { return text.replace("%@", function () { return value; }); }
   var agent = navigator.userAgent || "";
   var android = /Android/i.test(agent);
@@ -164,6 +172,15 @@ footer a { color: var(--muted); }
     var title = link.kind === "pick" ? PICK : link.spots.length === 1 ? TOP_ONE : fill(TOP_N, link.spots.length);
     document.getElementById("title").textContent = title;
     document.title = title + " — Compromise";
+
+    // B1 (owner, 2026-12-16): with the organiser's relay box, the friend sends their own start through the join
+    // page's form, blank, as the link carries nobody's start. The organiser is the link's first name.
+    var invite = GroupLink.inviteFor(link);
+    document.getElementById("ask").hidden = !invite;
+    if (invite) {
+      document.getElementById("ask-hint").textContent = fill(ASK_HINT, link.people[0]);
+      document.getElementById("ask-go").href = JOIN + "#" + invite;
+    }
 
     var list = document.getElementById("spots");
     list.textContent = "";

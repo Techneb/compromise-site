@@ -159,16 +159,22 @@
   }
 
   // r=<box>.<key>: the reply relay's box id (16 bytes) and reply key (32 bytes), both or neither (GROUP_SYNC.md §3.2).
+  // On an invite, and on the spots since ideas review B1 (2026-12-16): a friend sends their own start from them.
+  function readRelay(fields) {
+    var raw = fields.get("r");
+    if (raw === null) return null;
+    var parts = /^([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(raw);
+    var id = parts && fromBase64url(parts[1]), key = parts && fromBase64url(parts[2]);
+    if (!id || !key) throw new Refused("badField");
+    return { box: parts[1], id: id, key: key, value: raw };
+  }
+
   function readInvite(fields) {
     var invite = { kind: "invite", organiser: fields.text("n", Limit.name) };
     var vote = fields.vote(2);
     if (vote) invite.vote = vote;
-    var raw = fields.get("r");
-    if (raw === null) return invite;
-    var parts = /^([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(raw);
-    var id = parts && fromBase64url(parts[1]), key = parts && fromBase64url(parts[2]);
-    if (!id || !key) throw new Refused("badField");
-    invite.relay = { box: parts[1], id: id, key: key };
+    var relay = readRelay(fields);
+    if (relay) invite.relay = relay;
     return invite;
   }
 
@@ -190,7 +196,10 @@
     }
     if (spots.length === 0) throw new Refused("missingField");
     if (picked && spots.length !== 1) throw new Refused("badField");
-    return { kind: picked ? "pick" : "top", people: people, spots: spots };
+    var results = { kind: picked ? "pick" : "top", people: people, spots: spots };
+    var relay = readRelay(fields);
+    if (relay) results.relay = relay;
+    return results;
   }
 
   function readFragment(raw) {
@@ -287,6 +296,15 @@
     return "https://" + HOST + "/join#" + fragment;
   }
 
+  // The invite a spots link with a relay box stands for (B1): the organiser, its first name, and the box, so the join
+  // page's form answers it. No vote, no group. Nothing for spots without a box.
+  function inviteFor(results) {
+    if (!results.relay) return null;
+    var fragment = "v=" + VERSION + "&k=invite&n=" + encoded(results.people[0], Limit.name) + "&r=" + results.relay.value;
+    readFragment(fragment);
+    return fragment;
+  }
+
   // The reply relay. AES-256-GCM, the box id as associated data; the body is nonce (12) ‖ ciphertext ‖ tag (16),
   // as the app's ReplyBox seals it. The host is the code's, never the link's.
   var RELAY = "https://relay.alephb.uk/v1/box/";
@@ -319,7 +337,7 @@
 
   var api = {
     Limit: Limit, Refused: Refused, read: read, readFragment: readFragment,
-    pathFor: pathFor, cleaned: cleaned, encoded: encoded, formatted: formatted, writeReply: writeReply,
+    pathFor: pathFor, cleaned: cleaned, encoded: encoded, formatted: formatted, writeReply: writeReply, inviteFor: inviteFor,
     seal: seal, send: send
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

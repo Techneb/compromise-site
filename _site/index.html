@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// / only (never /en/): a browser in another of the site's languages lands on its page unless the visitor picked one (the globe menu, or ?lang=en); a choice is remembered.
+(function () {
+  var langs = [{"code":"en","name":"English","path":"/en/"},{"code":"fr","name":"Français","path":"/fr/"},{"code":"es","name":"Español","path":"/es/"},{"code":"de","name":"Deutsch","path":"/de/"}], chosen = null;
+  try {
+    chosen = new URLSearchParams(location.search).get("lang");
+    if (chosen) localStorage.setItem("lang", chosen); else chosen = localStorage.getItem("lang");
+  } catch (e) { chosen = (/[?&]lang=([a-z-]+)/i.exec(location.search) || [])[1] || null; }
+  var first = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase().split("-")[0];
+  var go = langs.filter(function (l) { return l.code === (chosen || first); })[0];
+  if (go && go.code !== "en") location.replace(go.path + location.hash);
+})();
+</script>
+<title>Compromise: meet halfway in minutes, not miles</title>
+<meta name="description" content="Meet halfway in minutes, not miles. Compromise finds the bar, café or restaurant everyone reaches in about the same time. On iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compromise: meet halfway in minutes, not miles">
+<meta property="og:description" content="Meet halfway in minutes, not miles. Compromise finds the bar, café or restaurant everyone reaches in about the same time. On iPhone.">
+<meta property="og:url" content="https://compromise.alephb.uk/en/">
+<meta property="og:image" content="https://compromise.alephb.uk/img/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Compromise: meet halfway in minutes, not miles.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://compromise.alephb.uk/en/">
+
+<link rel="alternate" hreflang="en" href="https://compromise.alephb.uk/en/">
+<link rel="alternate" hreflang="fr" href="https://compromise.alephb.uk/fr/">
+<link rel="alternate" hreflang="es" href="https://compromise.alephb.uk/es/">
+<link rel="alternate" hreflang="de" href="https://compromise.alephb.uk/de/">
+<link rel="alternate" hreflang="x-default" href="https://compromise.alephb.uk/">
+
+<link rel="preload" href="/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing.css?v=1797460621">
+<link rel="icon" type="image/png" href="/logo.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- Cloudflare Web Analytics: page views only, no cookies. Its beacon is copied here (2026.10.1) so the page loads no outside script; ponytail: re-copy it if Cloudflare stops accepting this version. --><script defer src="/cf-beacon.min.js?v=1797460621" data-cf-beacon='{"token": "754c71d6bba44b88a12124ea67cec007"}'></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Travel-mode icons, drawn to match the app's SF Symbols (figure.walk, tram.fill, car.fill, bicycle). -->
+  <symbol id="m-walk" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2.2" fill="currentColor"/><path d="M13 8.5 10.5 14l3 3v5M10.5 14 8.5 22M12.8 9l3 3.5 3 1M12.2 8.8 8.5 10.5 7.5 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="m-transit" viewBox="0 0 24 24"><path d="M8 2.5h8M12 2.5V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm-.5 3.5v4h9v-4Zm1.5 6.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm6 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/><path d="m8.5 19.5-1.5 2.5M15.5 19.5l1.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="m-car" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7.6 4h8.8a2 2 0 0 1 1.9 1.4L19.7 10H20a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H7v1.5a1.5 1.5 0 0 1-3 0V18H3a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h.3l1.4-4.6A2 2 0 0 1 7.6 4Zm.2 2-1.2 4h10.8l-1.2-4ZM6 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm12 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
+  <symbol id="m-bike" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16" r="3.8"/><circle cx="18.5" cy="16" r="3.8"/><path d="M5.5 16 9 9h7l2.5 7M9 9l3.5 7h-7M12.5 16 16 9M8 6.5h3M15 6.5h2l-1 2.5"/></g></symbol>
+</svg>
+<div class="wrap">
+  <nav aria-label="Main">
+    <style>
+@font-face { font-family: "Nunito"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/fonts/nunito-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+.back-alephb { display: inline-flex; align-items: center; justify-content: center; gap: 0.3em; min-height: 44px; min-width: 44px; margin: -12px -6px -12px -12px; padding-inline: 12px; flex: none; font: 600 15px/1 Nunito, ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.back-alephb:hover { color: var(--fg); }
+/* The brand keeps the link beside it: the nav's free space goes before the language pill or the links. */
+.back-alephb + .brand { margin-right: auto; }
+@media (max-width: 600px) { .back-alephb-name { display: none; } }
+</style>
+<a class="back-alephb" href="https://alephb.uk/" aria-label="AlephB">←<span class="back-alephb-name">AlephB</span></a>
+
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <img src="/img/brand-mark@2x.png" srcset="/img/brand-mark@2x.png 2x, /img/brand-mark@3x.png 3x" width="30" height="30" alt="">
+      </span>
+      Compromise
+    </a>
+    <div class="links">
+      <details class="globe">
+  <summary aria-label="Language: English"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.8" ry="6.5"/><path d="M1.5 8h13M2.6 4.8h10.8M2.6 11.2h10.8"/></svg>EN</summary>
+  <ul>
+    <li><a href="/en/" lang="en" hreflang="en" data-lang="en" aria-current="page">English</a></li>
+    <li><a href="/fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li>
+    <li><a href="/es/" lang="es" hreflang="es" data-lang="es">Español</a></li>
+    <li><a href="/de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li>
+  </ul>
+</details>
+<script>
+// A picked language (here or in the footer) is remembered for /; Escape and a click outside close the menu.
+(function () {
+  var menu = document.currentScript.previousElementSibling;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-lang]");
+    if (a) try { localStorage.setItem("lang", a.getAttribute("data-lang")); } catch (_) {}
+    if (menu.open && !menu.contains(e.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+  });
+})();
+</script>
+
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Meet halfway in <span class="accent">minutes</span>, not <span class="accent">miles</span>.</h1>
+      <p class="lede">Compromise finds <strong>the bar, café or restaurant</strong> everyone reaches <strong>in about the same time</strong>, however each of you travels.</p>
+      <div class="modes" aria-label="Ways to travel"><span class="mode"><svg class="ico" aria-hidden="true"><use href="#m-walk"/></svg>On foot</span><span class="mode"><svg class="ico" aria-hidden="true"><use href="#m-transit"/></svg>Transit</span><span class="mode"><svg class="ico" aria-hidden="true"><use href="#m-car"/></svg>Car</span><span class="mode"><svg class="ico" aria-hidden="true"><use href="#m-bike"/></svg>Bike</span></div>
+      <div class="cta">
+        <a class="store" href="https://apps.apple.com/app/id6821360989"><img src="/img/app-store-badge-en.svg" alt="Download on the App Store" width="150" height="50"></a>
+      </div>
+    </div>
+
+    <div>
+      <div class="devices" data-device="iphone">
+      <div class="phone">
+        <div class="screen" role="img" aria-label="Illustration of the app: a map with three friends and a meeting spot, and a list of spots where Nino, Léa and you each travel about 18 minutes.">
+          <!-- Screenshot slot: img/en/meet.jpg, 400 × 869 -->
+          <img class="shot" src="/img/en/meet.jpg" width="400" height="869" alt="Compromise: the map, everyone’s route, and the fairest spot opened with each person’s trip time" onload="this.parentNode.setAttribute('aria-label', this.alt)" onerror="this.remove()">
+          <div class="island"></div>
+          <svg class="map" viewBox="0 0 300 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="300" height="640" fill="var(--map)"/>
+            <path d="M-20 250 C 60 220, 120 300, 190 260 S 300 200, 330 230" stroke="var(--water)" stroke-width="26" fill="none"/>
+            <rect x="170" y="90" width="90" height="70" rx="10" fill="var(--park)"/>
+            <g stroke="var(--street)" stroke-linecap="round" fill="none">
+              <path d="M-10 120 L310 150" stroke-width="10"/><path d="M-10 330 L310 300" stroke-width="12"/>
+              <path d="M80 -10 L110 660" stroke-width="10"/><path d="M220 -10 L200 660" stroke-width="9"/>
+              <path d="M-10 60 L150 200 L310 420" stroke-width="7"/><path d="M30 420 L310 380" stroke-width="7"/>
+            </g>
+            <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7">
+              <path d="M52 92 L96 150 L140 196" stroke="var(--p1)"/>
+              <path d="M248 70 L214 140 L150 200" stroke="var(--p2)"/>
+              <path d="M170 330 L150 260 L148 214" stroke="var(--p3)"/>
+            </g>
+            <g stroke="#fff" stroke-width="3">
+              <circle cx="52" cy="92" r="9" fill="var(--p1)"/>
+              <circle cx="248" cy="70" r="9" fill="var(--p2)"/>
+              <circle cx="170" cy="330" r="9" fill="var(--p3)"/>
+            </g>
+            <path d="M146 176c-9 0-16 7-16 15 0 11 16 25 16 25s16-14 16-25c0-8-7-15-16-15z" fill="var(--fg)" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="146" cy="191" r="5" fill="var(--sun)"/>
+          </svg>
+          <div class="sheet" aria-hidden="true">
+            <div class="grabber"></div>
+            <div class="chips">
+              <span class="chip"><i style="background: var(--p1)"></i>You · <svg class="ico" aria-hidden="true"><use href="#m-walk"/></svg>walk</span>
+              <span class="chip"><i style="background: var(--p2)"></i>Nino · <svg class="ico" aria-hidden="true"><use href="#m-transit"/></svg>transit</span>
+              <span class="chip"><i style="background: var(--p3)"></i>Léa · <svg class="ico" aria-hidden="true"><use href="#m-bike"/></svg>bike</span>
+            </div>
+            <div class="spot">
+              <div class="spot-head"><span class="rank">1</span><span class="spot-name">Café Lumière</span><span class="gap">17–19 min</span></div>
+              <div class="sun-cap">In the sun until 18:40</div>
+              <div class="bars">
+                <div class="bar"><span>You</span><span class="track"><span class="fill" style="width: 57%; background: var(--p1)"></span></span><b>17 min</b></div>
+                <div class="bar"><span>Nino</span><span class="track"><span class="fill" style="width: 63%; background: var(--p2)"></span></span><b>19 min</b></div>
+                <div class="bar"><span>Léa</span><span class="track"><span class="fill" style="width: 60%; background: var(--p3)"></span></span><b>18 min</b></div>
+              </div>
+            </div>
+            <div class="spot">
+              <div class="spot-head"><span class="rank">2</span><span class="spot-name">Bar Mercure</span><span class="gap">15–21 min</span></div>
+              <div class="bars">
+                <div class="bar"><span>You</span><span class="track"><span class="fill" style="width: 50%; background: var(--p1)"></span></span><b>15 min</b></div>
+                <div class="bar"><span>Nino</span><span class="track"><span class="fill" style="width: 70%; background: var(--p2)"></span></span><b>21 min</b></div>
+                <div class="bar"><span>Léa</span><span class="track"><span class="fill" style="width: 57%; background: var(--p3)"></span></span><b>17 min</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ipad"><div class="ipad-screen"><img class="shot" loading="lazy" src="/img/en/meet-ipad.jpg" alt="Compromise on iPad: the spots on the left, everyone’s route on the map" width="800" height="1066"></div></div>
+      </div>
+      <div class="device-switch" role="group" aria-label="Device" hidden><button type="button" data-device="iphone" aria-pressed="true" aria-label="iPhone" title="iPhone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" data-device="ipad" aria-pressed="false" aria-label="iPad" title="iPad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3" width="17" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 17.7h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <script>{const s=document.querySelector(".device-switch"),d=document.querySelector(".devices");s.hidden=false;s.addEventListener("click",(e)=>{const b=e.target.closest("button");if(!b)return;d.dataset.device=b.dataset.device;for(const x of s.querySelectorAll("button"))x.setAttribute("aria-pressed",x===b);});}</script>
+      <p class="illustration">Names and places are examples.</p>
+    </div>
+  </header>
+</div>
+
+<div class="wrap">
+  <section id="how" aria-labelledby="how-title">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2 id="how-title">Three taps to a place everyone can live with.</h2>
+    </div>
+    <ol class="steps">
+      <li><img class="step-shot" src="/img/en/how-1.jpg" alt="Four people, each with their starting place, and buttons to add another person or invite friends" width="600" height="532" loading="lazy"><h3>Add everyone</h3><p>Start from where you are, then add friends or <strong>invite them with a link</strong>. Two people or a whole group, each with their own starting point.</p></li>
+      <li><img class="step-shot" src="/img/en/how-2.jpg" alt="Each person’s way of travelling and travel time to one spot" width="600" height="532" loading="lazy"><h3>Say how each one travels</h3><p>One walks, one takes the metro, one cycles. Every journey is timed <strong>the way that person actually travels</strong>.</p></li>
+      <li><img class="step-shot" src="/img/en/how-3.jpg" alt="The ranked spots for the same four friends, with everyone’s travel time to each" width="600" height="532" loading="lazy"><h3>Pick from the fairest spots</h3><p>Rank bars, cafés and restaurants so <strong>the longest trip is as short as possible</strong>, or so <strong>everyone’s times are as close as possible</strong>. Open the route or share the spot in one tap.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="fair-title">
+    <div class="feature">
+      <div class="copy">
+        <p class="kicker">Fair means time</p>
+        <h2 id="fair-title">The middle of the map is rarely the fair place.</h2>
+        <p>A point halfway between two addresses can mean a short walk for one of you and a long trip for the other. <span class="brand-word">Compromise</span> compares <strong>real travel times</strong>, so nobody spends the evening getting there.</p>
+        <ul>
+          <li><span>On foot, by transit, by car or by bike, <strong>each person their own way</strong>.</span></li>
+          <li><span>On transit, see <strong>which lines to take</strong>.</span></li>
+          <li><span>Pick <strong>shortest trips</strong> or <strong>most equal trips</strong>, and set a trip limit nobody goes over.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="panel compare" role="img" aria-label="Example: the point halfway on the map means 35 minutes for one friend and 12 for the other; the spot Compromise picks means 18 and 22 minutes.">
+          <div class="compare-row">
+            <div class="compare-title">Halfway on the map <span>example</span></div>
+            <div class="cbar"><span>Nino</span><span class="track"><span class="fill" style="width: 88%; background: var(--p2)"></span></span><b>35 min</b></div>
+            <div class="cbar"><span>Léa</span><span class="track"><span class="fill" style="width: 30%; background: var(--p3)"></span></span><b>12 min</b></div>
+            <p class="verdict bad">Longest trip: 35 min</p>
+          </div>
+          <div class="compare-row">
+            <div class="compare-title"><b>The spot <b class="brand-word">Compromise</b> picks</b></div>
+            <div class="cbar"><span>Nino</span><span class="track"><span class="fill" style="width: 45%; background: var(--p2)"></span></span><b>18 min</b></div>
+            <div class="cbar"><span>Léa</span><span class="track"><span class="fill" style="width: 55%; background: var(--p3)"></span></span><b>22 min</b></div>
+            <p class="verdict good">Longest trip: 22 min</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="groups" aria-labelledby="group-title">
+    <div class="feature flip">
+      <div class="copy">
+        <p class="kicker">Groups</p>
+        <h2 id="group-title">One link, and everyone is in.</h2>
+        <p>Send the group <strong>one link</strong>. Friends with the app and iCloud join the group: everyone’s start and way of travelling appear on every phone, and changes show up live. Friends without the app <strong>answer from the link in a few seconds</strong>.</p>
+        <ul>
+          <li><span><strong>No account to create</strong>, no sign-up for your friends.</span></li>
+          <li><span>Your phone tells you <strong>when a friend joins</strong>.</span></li>
+          <li><span>Plans change? Everyone’s spots <strong>update with them</strong>.</span></li>
+          <li><span>A group ends on its own <strong>after two days without a change</strong>.</span></li>
+        </ul>
+      </div>
+      <div class="visual" id="shot-group">
+        <!-- Screenshot slots: img/en/group-live.jpg, 620 × 1182 (the app, cropped), and img/en/group.jpg, 620 × 1348 (the App Clip form, shown to the same height) -->
+        <div class="phones">
+          <figure><figcaption>With the app</figcaption><div class="phone"><div class="screen short"><div class="island"></div><img class="shot" src="/img/en/group-live.jpg" width="620" height="1182" alt="The app: a notification says Lisa joined the group, above the four people and the group synced through iCloud" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="person-ring" style="left: 6.5%; top: 47.4%; width: 88%; height: 6.6%" aria-hidden="true"></span></div></div><p class="phone-note">On Nino’s phone: Lisa just joined, and Emma’s answer is in.</p></figure>
+          <figure><figcaption>Without the app</figcaption><div class="phone"><div class="screen short"><div class="island"></div><img class="shot" src="/img/en/group.jpg" width="620" height="1348" alt="The form a friend sees from the link, filled in by Emma: her start and how she travels" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="person-ring" style="left: 3.4%; top: 59.4%; width: 93.2%; height: 7.6%" aria-hidden="true"></span></div></div><p class="phone-note">On Emma’s phone: Nino’s link, no app needed.</p></figure>
+        </div>
+        <div class="panel group" role="img" aria-label="Illustration: Nino’s invite link; Lisa joined with the app, Emma answered from the link.">
+          <div class="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Friday drinks · invite link</span></div>
+          <div class="member"><i style="background: var(--p1)"></i><span><b>You</b> · <svg class="ico" aria-hidden="true"><use href="#m-walk"/></svg>walk</span><small>Organiser</small></div>
+          <div class="member"><i style="background: var(--p2)"></i><span><b>Lisa</b> · <svg class="ico" aria-hidden="true"><use href="#m-transit"/></svg>transit</span><small class="live">Joined · live</small></div>
+          <div class="member"><i style="background: var(--p3)"></i><span><b>Emma</b> · <svg class="ico" aria-hidden="true"><use href="#m-car"/></svg>car</span><small>Answered from the link</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sun-title">
+    <div class="feature">
+      <div class="copy">
+        <p class="kicker">Sunny terraces</p>
+        <h2 id="sun-title">A terrace still in the sun when everyone arrives.</h2>
+        <p>Turn on Sunny terrace and Compromise keeps the spots whose terrace will be <strong>in the sun when everyone has arrived</strong>, and says <strong>how long it lasts</strong>. On a hot day, ask for the shade instead.</p>
+        <ul>
+          <li>"In the sun until 18:40" on each spot.</li>
+          <li><span><strong>Rooftops</strong> count too.</span></li>
+          <li><span>Available in <strong>more than 450 cities</strong>.</span></li>
+        </ul>
+      </div>
+      <div class="visual" id="shot-sun">
+        <!-- Screenshot slot: img/en/sun.jpg, 620 × 1347; the ring marks the first spot’s sun badge; the gold captions are baked in -->
+        <div class="phone"><div class="screen"><div class="island"></div><img class="shot" src="/img/en/sun.jpg" width="620" height="1347" alt="The sun filter on: each spot says until when its terrace is in the sun" onload="this.closest('.visual').classList.add('has-shot')" onerror="this.remove()"><span class="sun-ring" style="left: 78.9%; width: 28.9%" aria-hidden="true"></span></div></div>
+        <div class="panel mini" role="img" aria-label="Illustration: a map with sunlit terraces, the best spot in the sun until 18:40, and the Sunny terrace switch on.">
+<svg class="snip" viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="var(--map)"/>
+<path d="M-10 104 C 60 84, 120 128, 190 100 S 290 70, 320 86" stroke="var(--water)" stroke-width="16" fill="none"/>
+<rect x="196" y="16" width="64" height="40" rx="8" fill="var(--park)"/>
+<g stroke="var(--street)" stroke-linecap="round" fill="none"><path d="M-10 40 L310 54" stroke-width="7"/><path d="M-10 136 L310 124" stroke-width="8"/><path d="M70 -10 L86 160" stroke-width="7"/><path d="M182 -10 L170 160" stroke-width="6"/><path d="M-10 10 L130 80 L310 150" stroke-width="5"/></g>
+<g stroke="#fff" stroke-width="2.5"><circle cx="30" cy="22" r="6" fill="var(--p1)"/><circle cx="276" cy="30" r="6" fill="var(--p2)"/><circle cx="150" cy="142" r="6" fill="var(--p3)"/></g>
+<path d="M226 72c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="var(--shade)" stroke="#fff" stroke-width="2"/><circle cx="226" cy="83" r="4" fill="#fff"/><path d="M104 68c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="var(--sun)" stroke="#fff" stroke-width="2"/><circle cx="104" cy="79" r="4" fill="#fff"/><path d="M140 40c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="var(--sun)" stroke="#fff" stroke-width="2"/><circle cx="140" cy="51" r="4" fill="#fff"/>
+<rect x="156" y="40" width="110" height="22" rx="11" fill="var(--surface)"/><circle cx="168" cy="51" r="4.5" fill="var(--sun)"/><text x="177" y="55" font-size="10.5" font-weight="650" fill="var(--fg)" font-family="-apple-system, Segoe UI, sans-serif">Sun until 18:40</text>
+</svg>
+<div class="spot"><div class="spot-head"><span class="rank r1">1</span><span class="spot-name">Café Lumière</span><span class="gap">17–19 min</span></div><div class="sun-cap">In the sun until 18:40</div><div class="bars"><div class="bar"><span>You</span><span class="track"><span class="fill" style="width: 57%; background: var(--p1)"></span></span><b>17 min</b></div><div class="bar"><span>Nino</span><span class="track"><span class="fill" style="width: 63%; background: var(--p2)"></span></span><b>19 min</b></div><div class="bar"><span>Léa</span><span class="track"><span class="fill" style="width: 60%; background: var(--p3)"></span></span><b>18 min</b></div></div></div>
+<div class="switch-row"><span>Sunny terrace</span><span class="ios-switch" aria-hidden="true"></span></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="more-title">
+    <div class="section-head">
+      <p class="kicker">Made for real plans</p>
+      <h2 id="more-title">Everything you need to settle on a place.</h2>
+    </div>
+    <div class="grid4">
+      <div class="tile">
+        <img class="tile-shot" src="/img/en/tile-1.jpg" alt="The menu of kinds of place, from eating and drinking to the outdoors" width="560" height="350" loading="lazy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>38 kinds of place</h3><p>Bars, cafés, restaurants, cinemas, museums, parks and more, and you can <strong>see which ones are open when you arrive</strong>.</p>
+      </div>
+      <div class="tile">
+        <img class="tile-shot" src="/img/en/tile-lines.jpg" alt="The travel times to one spot, with the number of the line to take beside the trip" width="560" height="350" loading="lazy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="12" rx="3"/><path d="M6 11h12M9 2.5h6M12 2.5V5M9.5 14h.01M14.5 14h.01M9 17l-2 4M15 17l2 4"/></svg>
+        <h3>Which line to take</h3><p>On transit, each trip shows <strong>the lines to take</strong>, from metro to bus.</p>
+      </div>
+      <div class="tile">
+        <img class="tile-shot" src="/img/en/tile-crowd.jpg" alt="The sheet for suggesting an edit: terrace, opening hours and details" width="560" height="350" loading="lazy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+        <h3>Crowd data</h3><p>Hours wrong or the terrace missing? <strong>Suggest an edit</strong> and everyone benefits.</p>
+      </div>
+      <div class="tile">
+        <img class="tile-shot" src="/img/en/tile-4.jpg" alt="Choosing when you leave, or when you arrive" width="560" height="350" loading="lazy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <h3>Plan for later</h3><p><strong>Choose when you leave</strong>, and travel times and sunshine follow that time, not just right now.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <div class="privacy">
+      <div>
+        <p class="kicker">Privacy</p>
+        <h2 id="privacy-title" style="margin-top: 14px">Your plans stay yours.</h2>
+        <p class="muted" style="margin-top: 16px"><strong>No account, no advertising, no tracking</strong>. <strong>Your addresses are never sent to us</strong>. Usage counts are anonymous, and you can turn them off in Settings.</p>
+      </div>
+      <ul>
+        <li><span><strong>No sign-up</strong>, for you or your friends.</span></li>
+        <li><span>Addresses are remembered <strong>only on your phone</strong>, and one tap clears them.</span></li>
+        <li><span>Read the <a href="/privacy">privacy policy</a>.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="beta" aria-labelledby="beta-title">
+    <div class="join">
+      <p class="kicker">App Store</p>
+      <h2 id="beta-title">Get the app.</h2>
+      <p class="muted"><strong>On iPhone and iPad, iOS 18 or later</strong>. In English, French, Spanish and German.</p>
+      <div class="cta">
+        <a class="store" href="https://apps.apple.com/app/id6821360989"><img src="/img/app-store-badge-en.svg" alt="Download on the App Store" width="150" height="50"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Compromise, by <a class="alephb" href="https://alephb.uk">AlephB<span class="alephb-logo" aria-hidden="true"></span></a></span>
+    <div class="links"><a href="/privacy">Privacy policy</a><span>Contact: <a href="mailto:contact@alephb.uk">contact@alephb.uk</a></span></div>
+  </footer>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YW54794935.uk.alephb.compromise"],
+        "components": [
+          { "/": "/join" },
+          { "/": "/join/" },
+          { "/": "/join/*" },
+          { "/": "/spots" },
+          { "/": "/spots/" },
+          { "/": "/spots/*" }
+        ]
+      }
+    ]
+  },
+  "appclips": {
+    "apps": ["YW54794935.uk.alephb.compromise.Clip"]
+  }
+}

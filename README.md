@@ -13,7 +13,7 @@ The website of the Compromise iPhone app.</p>
 
 - The landing page in English, French, Spanish and German (`en/`, `fr/`, `es/`, `de/`). The root page sends each visitor to their language, and `_data/languages.yml` lists the languages.
 - The privacy policy (`privacy.html`).
-- The pages that group links open: `join/`, where a friend adds their starting point, and `spots/`, which shows the spots a group was sent.
+- The pages that group links open: `join/`, where a friend adds their starting point, and `spots/`, which shows the spots a group was sent. Both come in each of the app's languages.
 
 The App Store link the landing pages use is `app_store_url` in `_config.yml`.
 

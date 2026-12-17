@@ -1,6 +1,6 @@
-{%- comment -%} The spots page; /spots/ and /spots/fr/, /spots/es/, /spots/de/ (their link previews in that language) set every line of copy in front matter: the same spots_* keys on all four, the strings in that page's language (_tests/spots.test.js compares them). {%- endcomment -%}
+{%- comment -%} The spots page; /spots/ and one page per language of the join page, /spots/fr/, /spots/pt-BR/… (their link previews in that language) set every line of copy in front matter: the same spots_* keys on all of them, the strings in that page's language (_tests/spots.test.js compares them). {%- endcomment -%}
 <!doctype html>
-<html lang="{{ page.spots_lang }}">
+<html lang="{{ page.spots_lang }}"{% if page.spots_lang == "he" %} dir="rtl"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,6 +29,12 @@
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+/* Japanese: its own faces first, so a Windows or Android browser does not pick Chinese forms. */
+:root:lang(ja) {
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --display: var(--font);
+}
+:lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
 @media (prefers-color-scheme: dark) { :root {
   --bg: #0B1416; --surface: #132126; --fg: #E4EFF1; --muted: #98B0B6; --hair: #22363B;
   --tint: #16B9DB; --p1: #16B9DB; --shade: #8FB5BC; } }
@@ -159,7 +165,7 @@ footer a { color: var(--muted); }
 
   function pagePath() {
     return location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "")
-      .replace(/^\/spots\/(fr|es|de)$/, "/spots"); // /spots/fr: the same page, its preview in French
+      .replace(/^\/spots\/[a-z]{2}(-[A-Z0-9]+)?$/, "/spots"); // /spots/fr: the same page, its preview in French
   }
 
   function render() {

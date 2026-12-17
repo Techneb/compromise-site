@@ -45,4 +45,23 @@ for (const f of walk(".")) {
   // French (owner, 2026-10-25): a non-breaking space before ; : ! ? and » and after «, never a plain one or none.
   if (f.startsWith("fr" + path.sep)) for (const t of texts) assert.ok(!/ [;:!?»]|« |[\p{L}\d][;!?»]|«[^\s]/u.test(t), f + ": " + t.trim().slice(0, 80));
 }
+// The join and spots pages' copy, in each language's own typography (the app's tools/checks/typography.py, 2026-12-17).
+const QUOTES = { "pt-PT": "«»", it: "«»", uk: "«»", nb: "«»", "pt-BR": "“”", nl: "“”", pl: "„”", sv: "”", da: "»«", ja: "「」『』", el: "«»", he: "״׳" };
+const JA = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}ー";
+const copyPages = ["join", "spots"].flatMap((d) => pages(d)).filter((f) => !/^(join|spots)\/index\.html$/.test(f.split(path.sep).join("/")));
+for (const f of copyPages) {
+  const values = Object.fromEntries([...fs.readFileSync(path.join(root, f), "utf8").split("---\n")[1].matchAll(/^(\w+): "(.*)"$/gm)].map((m) => [m[1], m[2]]));
+  const lang = values.join_lang || values.spots_lang;
+  for (const [k, t] of Object.entries(values)) {
+    const at = f + ": " + k;
+    if (QUOTES[lang]) for (const q of t.match(/[«»“”„‟「」『』]/g) || []) assert.ok(QUOTES[lang].includes(q), at + ": " + q + " (use " + QUOTES[lang] + ")");
+    if (lang === "pl") assert.strictEqual((t.match(/„/g) || []).length, (t.match(/”/g) || []).length, at + ": unpaired „ ”");
+    if (lang === "ja") {
+      assert.ok(!new RegExp("[" + JA + "][,.?!:;]", "u").test(t), at + ": half-width punctuation after Japanese");
+      assert.ok(!new RegExp("([" + JA + "]|\\d|%@) +[" + JA + "]", "u").test(t), at + ": a space before Japanese");
+    }
+    if (lang === "el") assert.ok(!/[\u0370-\u03ff\u1f00-\u1fff]\?/.test(t), at + ": ? after Greek (use ;)");
+    if (lang === "he") assert.ok(!/(?<![\u05d0-\u05ea\u05be])[בלמהוכש](\d|%|[A-Za-z])/.test(t), at + ": a prefix letter without a maqaf (־)");
+  }
+}
 console.log("ok");

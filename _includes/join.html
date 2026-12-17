@@ -1,6 +1,6 @@
-{%- comment -%} The join page; /join and /join/fr, /join/es, /join/de (join.html, join/fr.html…: their link previews in that language), and the same four with a trailing slash (join/index.html, join/fr/index.html…: a vote's invite, its preview saying so; the host serves /join from join.html and /join/ from join/index.html, and every app reads both), set every line of copy in front matter: the same join_* keys on all eight, the strings in that page's language (_tests/join.test.js compares them). {%- endcomment -%}
+{%- comment -%} The join page; /join and one page per app language, /join/fr, /join/pt-BR… (join.html, join/fr.html…: their link previews in that language; join.test.js lists them), and the same with a trailing slash (join/index.html, join/fr/index.html…: a vote's invite, its preview saying so; the host serves /join from join.html and /join/ from join/index.html, and every app reads both), set every line of copy in front matter: the same join_* keys on all of them, the strings in that page's language (_tests/join.test.js compares them). {%- endcomment -%}
 <!doctype html>
-<html lang="{{ page.join_lang }}">
+<html lang="{{ page.join_lang }}"{% if page.join_lang == "he" %} dir="rtl"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -28,6 +28,12 @@
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+/* Japanese: its own faces first, so a Windows or Android browser does not pick Chinese forms. */
+:root:lang(ja) {
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  --display: var(--font);
+}
+:lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
 @media (prefers-color-scheme: dark) { :root {
   --bg: #0B1416; --surface: #132126; --fg: #E4EFF1; --muted: #98B0B6; --hair: #22363B;
   --tint: #16B9DB; --p1: #16B9DB; --p2: #E8842E; } }
@@ -255,7 +261,7 @@ footer a { color: var(--muted); }
 
   function pagePath() {
     return location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "")
-      .replace(/^\/join\/(fr|es|de)$/, "/join"); // /join/fr: the same page, its preview in French; /join/: a vote's
+      .replace(/^\/join\/[a-z]{2}(-[A-Z0-9]+)?$/, "/join"); // /join/fr: the same page, its preview in French; /join/: a vote's
   }
 
   function fill(text, value) { return text.replace("%@", function () { return value; }); }
@@ -309,7 +315,7 @@ footer a { color: var(--muted); }
         var emoji = document.createElement("span");
         emoji.setAttribute("aria-hidden", "true");
         emoji.textContent = known.emoji;
-        text.append(emoji, known[LANG]);
+        text.append(emoji, known[LANG] || known[LANG.split("-")[0]] || known.en);
       } else {
         text.textContent = id;
       }

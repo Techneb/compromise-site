@@ -49,8 +49,10 @@ assert.ok(/<input[^>]*id="name"[^>]*required/.test(html) && !/id="name"[^>]*aria
 // head's copy in that language. The same four with a trailing slash (join/index.html, join/fr/index.html…) for an invite
 // with a vote: the host never sees the fragment, so only the path can make its preview say it is a vote, and a released
 // app reads /join/ (it drops one trailing slash) where it refuses any other path. The host serves /join from join.html.
-const plain = ["join.html", "join/fr.html", "join/es.html", "join/de.html"];
-const votes = ["join/index.html", "join/fr/index.html", "join/es/index.html", "join/de/index.html"];
+// The app's languages with a page (GROUP_LINK.md): a regional variant only where the app's words differ.
+const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he"];
+const plain = ["join.html"].concat(LANGS.map((l) => "join/" + l + ".html"));
+const votes = ["join/index.html"].concat(LANGS.map((l) => "join/" + l + "/index.html"));
 for (const d of plain.concat(votes)) {
   const page = fs.readFileSync(path.join(__dirname, "..", d), "utf8");
   assert.ok(page.startsWith("---\n") && page.includes("{% include join.html %}"), d + " is not the join page");
@@ -69,7 +71,8 @@ assert.ok(/if \(!relay\) \{ share\(url\); return; \}/.test(html));
 assert.ok(/error\.textContent = named\(NOT_RELAYED\);\s*share\(url\);/.test(html), "a failed post falls back to the reply link");
 assert.ok(/relayedTo\.textContent = named\(SENT_TO\);/.test(html) && /relayedAgain\.hidden = false;/.test(html));
 assert.ok(!/relay\.alephb\.uk/.test(html) && /"https:\/\/relay\.alephb\.uk\/v1\/box\/"/.test(fs.readFileSync(path.join(__dirname, "..", "grouplink.js"), "utf8")));
-assert.ok(html.includes('.replace(/^\\/join\\/(fr|es|de)$/, "/join")'), "a language or vote page reads the links /join reads");
+assert.ok(html.includes('.replace(/^\\/join\\/[a-z]{2}(-[A-Z0-9]+)?$/, "/join")'), "a language or vote page reads the links /join reads");
+for (const l of LANGS) assert.strictEqual(("/join/" + l).replace(/^\/join\/[a-z]{2}(-[A-Z0-9]+)?$/, "/join"), "/join", l);
 plain.forEach((f, n) => {
   const join = fs.readFileSync(path.join(__dirname, "..", f), "utf8"), vote = fs.readFileSync(path.join(__dirname, "..", votes[n]), "utf8");
   assert.ok(new RegExp("^permalink: /" + f.replace(/\.html$/, "") + "$", "m").test(join), f + ": served at its path, no slash");
@@ -110,19 +113,22 @@ const fm = (d) => {
 const english = fm("join"), used = [...new Set([...html.matchAll(/page\.(join_\w+)/g)].map((m) => m[1]))];
 for (const k of used) assert.ok(k in english, "join: no " + k);
 // Words that are the same in that language (and the language-neutral links' home, never the same).
-const same = { fr: ["join_kicker"], es: [], de: [] };
-for (const lang of ["fr", "es", "de"]) {
+const same = { fr: ["join_kicker"], da: ["join_send", "join_kicker"], nb: ["join_send"], it: ["join_nav_privacy"], nl: ["join_nav_privacy"] };
+for (const lang of LANGS) {
   const t = fm("join/" + lang);
   assert.deepStrictEqual(Object.keys(t).sort(), Object.keys(english).sort(), lang + ": not the English page's keys");
   for (const [k, v] of Object.entries(t)) {
-    if (!same[lang].includes(k)) assert.notStrictEqual(v, english[k], lang + ": " + k + " is English");
+    if (!(same[lang] || []).includes(k) && k !== "join_home") assert.notStrictEqual(v, english[k], lang + ": " + k + " is English");
     assert.strictEqual((v.match(/%@/g) || []).length, (english[k].match(/%@/g) || []).length, lang + ": " + k + " placeholders");
   }
   assert.strictEqual(t.join_lang, lang);
+  // Home is the language's landing page, else its base language's, else the English one.
+  const landing = [lang, lang.split("-")[0]].find((l) => fs.existsSync(path.join(__dirname, "..", l, "index.html")));
+  assert.strictEqual(t.join_home, landing ? "/" + landing + "/" : "/", lang + ": join_home");
   if (lang === "fr") for (const [k, v] of Object.entries(t)) assert.ok(!/ [;:!?»]|« |[\p{L}\d%@][;!?»]|«[^\s]/u.test(v), "fr: " + k + " typography");
   if (lang === "de") for (const [k, v] of Object.entries(t)) assert.ok(!/[«»”"]/.test(v), "de: " + k + " quotes");
 }
-assert.ok(/<html lang="\{\{ page\.join_lang \}\}">/.test(html), "<html lang> is the page's");
+assert.ok(html.includes('<html lang="{{ page.join_lang }}"{% if page.join_lang == "he" %} dir="rtl"{% endif %}>'), "<html lang> is the page's, Hebrew right to left");
 assert.ok(/language: LANG/.test(html) && !/language: "en"/.test(html), "MapKit answers in the page's language");
 const markup = html.replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "");
 for (const [, t] of markup.matchAll(/>([^<]*)</g)) assert.ok(/^\s*(\{\{ page\.\w+ \}\}|Compromise|\{% include back-alephb\.html %\})?\s*$/.test(t), "text in the include: " + t.trim());
@@ -141,10 +147,10 @@ const kinds = JSON.parse(kindsText);
 assert.strictEqual(kinds.length, 53, "38 types (Nightlife's three since 1.0.4) and 15 restaurant subtypes");
 assert.strictEqual(new Set(kinds.map((k) => k.id)).size, kinds.length, "ids are unique");
 for (const k of kinds) {
-  assert.deepStrictEqual(Object.keys(k), ["id", "emoji", "en", "fr", "es", "de"], k.id);
+  assert.deepStrictEqual(Object.keys(k), ["id", "emoji", "en"].concat(LANGS), k.id);
   for (const key of Object.keys(k)) assert.ok(typeof k[key] === "string" && k[key].trim() === k[key] && k[key], k.id + ": " + key);
   assert.ok(k.id.length <= 40, k.id + " is over the link's 40 characters");
-  assert.ok(!/'/.test(k.fr + k.es + k.de + k.en), k.id + ": a straight apostrophe");
+  assert.ok(!/'/.test(Object.values(k).join("")), k.id + ": a straight apostrophe");
 }
 const subtypes = ["Italian", "French", "Greek", "Spanish", "Lebanese", "Turkish", "Indian", "Chinese", "Japanese", "Korean", "Thai",
   "Vietnamese", "Mexican", "Burger", "Pizza"].map((c) => c + " restaurant");
@@ -152,5 +158,9 @@ const at = kinds.findIndex((k) => k.id === "Restaurant");
 assert.deepStrictEqual(kinds.slice(at + 1, at + 16).map((k) => k.id), subtypes, "the subtypes follow Restaurant, in SCREEN.md's order");
 assert.deepStrictEqual(kinds.slice(at + 1, at + 16).map((k) => k.emoji).join(" "), "🍝 🥖 🫒 🥘 🧆 🥙 🍛 🥟 🍣 🍲 🌶️ 🍜 🌮 🍔 🍕");
 // Against the app's copy: COMPROMISE_KINDS=<the app repo's kinds.json> node _tests/join.test.js.
-if (process.env.COMPROMISE_KINDS) assert.deepStrictEqual(kinds, JSON.parse(fs.readFileSync(process.env.COMPROMISE_KINDS, "utf8")), "kinds.json drifted from the app's");
+// The app's copy may hold fewer languages (en, fr, es, de until build 82): each one it holds must match.
+if (process.env.COMPROMISE_KINDS) JSON.parse(fs.readFileSync(process.env.COMPROMISE_KINDS, "utf8")).forEach((app, n) => {
+  for (const key of Object.keys(app)) assert.strictEqual(kinds[n][key], app[key], "kinds.json drifted from the app's: " + app.id + " " + key);
+});
+assert.ok(/known\[LANG\] \|\| known\[LANG\.split\("-"\)\[0\]\] \|\| known\.en/.test(html), "a kind falls back to the base language, then English");
 console.log("join: ok");

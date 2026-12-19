@@ -1,4 +1,4 @@
-{%- comment -%} The spots page; /spots/ and one page per language of the join page, /spots/fr/, /spots/pt-BR/… (their link previews in that language) set every line of copy in front matter: the same spots_* keys on all of them, the strings in that page's language (_tests/spots.test.js compares them). {%- endcomment -%}
+{%- comment -%} The spots page; /spots/ and one page per language of the join page, /spots/fr/, /spots/pt-BR/, /spots/zh-Hant/… (their link previews in that language) set every line of copy in front matter: the same spots_* keys on all of them, the strings in that page's language (_tests/spots.test.js compares them). {%- endcomment -%}
 <!doctype html>
 <html lang="{{ page.spots_lang }}"{% if page.spots_lang == "he" %} dir="rtl"{% endif %}>
 <head>
@@ -35,6 +35,11 @@
   --display: var(--font);
 }
 :lang(ja) h1, :lang(ja) h2 { word-break: auto-phrase; }
+/* Traditional Chinese: Taiwan's faces first, so a browser does not pick Simplified or Japanese forms. */
+:root:lang(zh-Hant) {
+  --font: -apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+  --display: var(--font);
+}
 @media (prefers-color-scheme: dark) { :root {
   --bg: #0B1416; --surface: #132126; --fg: #E4EFF1; --muted: #98B0B6; --hair: #22363B;
   --tint: #16B9DB; --p1: #16B9DB; --shade: #8FB5BC; } }
@@ -165,7 +170,7 @@ footer a { color: var(--muted); }
 
   function pagePath() {
     return location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/$/, "")
-      .replace(/^\/spots\/[a-z]{2}(-[A-Z0-9]+)?$/, "/spots"); // /spots/fr: the same page, its preview in French
+      .replace(/^\/spots\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/spots"); // /spots/fr: the same page, its preview in French
   }
 
   function render() {

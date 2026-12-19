@@ -50,7 +50,7 @@ assert.ok(/<input[^>]*id="name"[^>]*required/.test(html) && !/id="name"[^>]*aria
 // with a vote: the host never sees the fragment, so only the path can make its preview say it is a vote, and a released
 // app reads /join/ (it drops one trailing slash) where it refuses any other path. The host serves /join from join.html.
 // The app's languages with a page (GROUP_LINK.md): a regional variant only where the app's words differ.
-const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he"];
+const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant"];
 const plain = ["join.html"].concat(LANGS.map((l) => "join/" + l + ".html"));
 const votes = ["join/index.html"].concat(LANGS.map((l) => "join/" + l + "/index.html"));
 for (const d of plain.concat(votes)) {
@@ -71,8 +71,8 @@ assert.ok(/if \(!relay\) \{ share\(url\); return; \}/.test(html));
 assert.ok(/error\.textContent = named\(NOT_RELAYED\);\s*share\(url\);/.test(html), "a failed post falls back to the reply link");
 assert.ok(/relayedTo\.textContent = named\(SENT_TO\);/.test(html) && /relayedAgain\.hidden = false;/.test(html));
 assert.ok(!/relay\.alephb\.uk/.test(html) && /"https:\/\/relay\.alephb\.uk\/v1\/box\/"/.test(fs.readFileSync(path.join(__dirname, "..", "grouplink.js"), "utf8")));
-assert.ok(html.includes('.replace(/^\\/join\\/[a-z]{2}(-[A-Z0-9]+)?$/, "/join")'), "a language or vote page reads the links /join reads");
-for (const l of LANGS) assert.strictEqual(("/join/" + l).replace(/^\/join\/[a-z]{2}(-[A-Z0-9]+)?$/, "/join"), "/join", l);
+assert.ok(html.includes('.replace(/^\\/join\\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/join")'), "a language or vote page reads the links /join reads");
+for (const l of LANGS) assert.strictEqual(("/join/" + l).replace(/^\/join\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/join"), "/join", l);
 plain.forEach((f, n) => {
   const join = fs.readFileSync(path.join(__dirname, "..", f), "utf8"), vote = fs.readFileSync(path.join(__dirname, "..", votes[n]), "utf8");
   assert.ok(new RegExp("^permalink: /" + f.replace(/\.html$/, "") + "$", "m").test(join), f + ": served at its path, no slash");

@@ -1,6 +1,6 @@
 {%- comment -%} The join page; /join and one page per app language, /join/fr, /join/pt-BR, /join/zh-Hant… (join.html, join/fr.html…: their link previews in that language; join.test.js lists them), and the same with a trailing slash (join/index.html, join/fr/index.html…: a vote's invite, its preview saying so; the host serves /join from join.html and /join/ from join/index.html, and every app reads both), set every line of copy in front matter: the same join_* keys on all of them, the strings in that page's language (_tests/join.test.js compares them). {%- endcomment -%}
 <!doctype html>
-<html lang="{{ page.join_lang }}"{% if page.join_lang == "he" %} dir="rtl"{% endif %}>
+<html lang="{{ page.join_lang }}"{% if page.join_lang == "he" or page.join_lang == "ar" %} dir="rtl"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

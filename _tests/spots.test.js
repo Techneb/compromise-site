@@ -12,7 +12,7 @@ const fm = (d) => {
 const english = fm("spots"), used = [...new Set([...html.matchAll(/page\.(spots_\w+)/g)].map((m) => m[1]))];
 for (const k of used) assert.ok(k in english, "spots: no " + k);
 // The join page's languages (join.test.js): a regional variant only where the app's words differ.
-const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant"];
+const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant", "ar"];
 // Words that are the same in that language; home is the language's landing page, else its base's, else the English one.
 const same = { it: ["spots_nav_privacy"], nl: ["spots_nav_privacy"] };
 for (const lang of LANGS) {
@@ -29,7 +29,7 @@ for (const lang of LANGS) {
   if (lang === "fr") for (const [k, v] of Object.entries(t)) assert.ok(!/ [;:!?»]|« |[\p{L}\d%@][;!?»]|«[^\s]/u.test(v), "fr: " + k + " typography");
   if (lang === "de") for (const [k, v] of Object.entries(t)) assert.ok(!/[«»”"]/.test(v), "de: " + k + " quotes");
 }
-assert.ok(html.includes('<html lang="{{ page.spots_lang }}"{% if page.spots_lang == "he" %} dir="rtl"{% endif %}>'), "<html lang> is the page's, Hebrew right to left");
+assert.ok(html.includes('<html lang="{{ page.spots_lang }}"{% if page.spots_lang == "he" or page.spots_lang == "ar" %} dir="rtl"{% endif %}>'), "<html lang> is the page's, Hebrew and Arabic right to left");
 const markup = html.replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "");
 for (const [, t] of markup.matchAll(/>([^<]*)</g)) assert.ok(/^\s*(\{\{ page\.\w+ \}\}|Compromise|\{% include back-alephb\.html %\})?\s*$/.test(t), "text in the include: " + t.trim());
 for (const [, t] of markup.matchAll(/\s(?:alt|title|aria-label|placeholder|content)="([^"]+)"/g)) {

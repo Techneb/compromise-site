@@ -46,7 +46,7 @@ for (const f of walk(".")) {
   if (f.startsWith("fr" + path.sep)) for (const t of texts) assert.ok(!/ [;:!?»]|« |[\p{L}\d][;!?»]|«[^\s]/u.test(t), f + ": " + t.trim().slice(0, 80));
 }
 // The join and spots pages' copy, in each language's own typography (the app's tools/checks/typography.py, 2026-12-17).
-const QUOTES = { "pt-PT": "«»", it: "«»", uk: "«»", nb: "«»", "pt-BR": "“”", nl: "“”", pl: "„”", sv: "”", da: "»«", ja: "「」『』", "zh-Hant": "「」『』", el: "«»", he: "״׳" };
+const QUOTES = { "pt-PT": "«»", it: "«»", uk: "«»", nb: "«»", "pt-BR": "“”", nl: "“”", pl: "„”", sv: "”", da: "»«", ja: "「」『』", "zh-Hant": "「」『』", el: "«»", he: "״׳", ar: "«»" };
 const JA = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}ー";
 const copyPages = ["join", "spots"].flatMap((d) => pages(d)).filter((f) => !/^(join|spots)\/index\.html$/.test(f.split(path.sep).join("/")));
 for (const f of copyPages) {
@@ -66,6 +66,7 @@ for (const f of copyPages) {
       assert.ok(!/(\p{Script=Han}|\d|%@) +\p{Script=Han}|\p{Script=Han} +[A-Za-z\d%]/u.test(t), at + ": a space next to Chinese");
     }
     if (lang === "el") assert.ok(!/[\u0370-\u03ff\u1f00-\u1fff]\?/.test(t), at + ": ? after Greek (use ;)");
+    if (lang === "ar") assert.ok(!/[\u0600-\u06ff][,;?]/.test(t), at + ": Latin , ; ? after Arabic (use ، ؛ ؟)");
     if (lang === "he") assert.ok(!/(?<![\u05d0-\u05ea\u05be])[בלמהוכש](\d|%|[A-Za-z])/.test(t), at + ": a prefix letter without a maqaf (־)");
   }
 }

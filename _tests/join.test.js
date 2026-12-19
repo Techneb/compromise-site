@@ -50,7 +50,7 @@ assert.ok(/<input[^>]*id="name"[^>]*required/.test(html) && !/id="name"[^>]*aria
 // with a vote: the host never sees the fragment, so only the path can make its preview say it is a vote, and a released
 // app reads /join/ (it drops one trailing slash) where it refuses any other path. The host serves /join from join.html.
 // The app's languages with a page (GROUP_LINK.md): a regional variant only where the app's words differ.
-const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant"];
+const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant", "ar"];
 const plain = ["join.html"].concat(LANGS.map((l) => "join/" + l + ".html"));
 const votes = ["join/index.html"].concat(LANGS.map((l) => "join/" + l + "/index.html"));
 for (const d of plain.concat(votes)) {
@@ -128,7 +128,7 @@ for (const lang of LANGS) {
   if (lang === "fr") for (const [k, v] of Object.entries(t)) assert.ok(!/ [;:!?»]|« |[\p{L}\d%@][;!?»]|«[^\s]/u.test(v), "fr: " + k + " typography");
   if (lang === "de") for (const [k, v] of Object.entries(t)) assert.ok(!/[«»”"]/.test(v), "de: " + k + " quotes");
 }
-assert.ok(html.includes('<html lang="{{ page.join_lang }}"{% if page.join_lang == "he" %} dir="rtl"{% endif %}>'), "<html lang> is the page's, Hebrew right to left");
+assert.ok(html.includes('<html lang="{{ page.join_lang }}"{% if page.join_lang == "he" or page.join_lang == "ar" %} dir="rtl"{% endif %}>'), "<html lang> is the page's, Hebrew and Arabic right to left");
 assert.ok(/language: LANG/.test(html) && !/language: "en"/.test(html), "MapKit answers in the page's language");
 const markup = html.replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}|<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "");
 for (const [, t] of markup.matchAll(/>([^<]*)</g)) assert.ok(/^\s*(\{\{ page\.\w+ \}\}|Compromise|\{% include back-alephb\.html %\})?\s*$/.test(t), "text in the include: " + t.trim());

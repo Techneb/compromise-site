@@ -1,6 +1,6 @@
 {%- comment -%} The spots page; /spots/ and one page per language of the join page, /spots/fr/, /spots/pt-BR/, /spots/zh-Hant/… (their link previews in that language) set every line of copy in front matter: the same spots_* keys on all of them, the strings in that page's language (_tests/spots.test.js compares them). {%- endcomment -%}
 <!doctype html>
-<html lang="{{ page.spots_lang }}"{% if page.spots_lang == "he" %} dir="rtl"{% endif %}>
+<html lang="{{ page.spots_lang }}"{% if page.spots_lang == "he" or page.spots_lang == "ar" %} dir="rtl"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

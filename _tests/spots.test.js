@@ -12,7 +12,7 @@ const fm = (d) => {
 const english = fm("spots"), used = [...new Set([...html.matchAll(/page\.(spots_\w+)/g)].map((m) => m[1]))];
 for (const k of used) assert.ok(k in english, "spots: no " + k);
 // The join page's languages (join.test.js): a regional variant only where the app's words differ.
-const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he"];
+const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant"];
 // Words that are the same in that language; home is the language's landing page, else its base's, else the English one.
 const same = { it: ["spots_nav_privacy"], nl: ["spots_nav_privacy"] };
 for (const lang of LANGS) {
@@ -39,8 +39,8 @@ for (const [, t] of markup.matchAll(/\s(?:alt|title|aria-label|placeholder|conte
 const script = html.slice(html.indexOf("(function () {"));
 for (const [str] of script.replace(/(^|\s)\/\/.*$/gm, "").matchAll(/"[^"\n]*"/g)) assert.ok(["\"use strict\"", "\"noopener noreferrer\""].includes(str) || !/\p{L}{3,} \p{L}{3,}/u.test(str), "English in the script: " + str);
 // A language page reads the links /spots reads (the app writes /spots/fr…, GROUP_LINK.md).
-assert.ok(html.includes('.replace(/^\\/spots\\/[a-z]{2}(-[A-Z0-9]+)?$/, "/spots")'), "a language page reads the links /spots reads");
-for (const l of LANGS) assert.strictEqual(("/spots/" + l).replace(/^\/spots\/[a-z]{2}(-[A-Z0-9]+)?$/, "/spots"), "/spots", l);
+assert.ok(html.includes('.replace(/^\\/spots\\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/spots")'), "a language page reads the links /spots reads");
+for (const l of LANGS) assert.strictEqual(("/spots/" + l).replace(/^\/spots\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/spots"), "/spots", l);
 // The app opens every language's page itself (universal links).
 const aasa = JSON.parse(fs.readFileSync(path.join(root, ".well-known", "apple-app-site-association"), "utf8"));
 assert.ok(aasa.applinks.details[0].components.some((c) => c["/"] === "/spots/*"), "the app does not open /spots/fr");

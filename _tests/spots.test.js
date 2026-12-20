@@ -12,7 +12,7 @@ const fm = (d) => {
 const english = fm("spots"), used = [...new Set([...html.matchAll(/page\.(spots_\w+)/g)].map((m) => m[1]))];
 for (const k of used) assert.ok(k in english, "spots: no " + k);
 // The join page's languages (join.test.js): a regional variant only where the app's words differ.
-const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant", "ar"];
+const LANGS = ["fr", "es", "de", "es-419", "pt-PT", "pt-BR", "it", "nl", "pl", "uk", "sv", "da", "nb", "ja", "el", "he", "zh-Hant", "ar", "ca", "cs", "fi", "ro", "bg"];
 // Words that are the same in that language; home is the language's landing page, else its base's, else the English one.
 const same = { it: ["spots_nav_privacy"], nl: ["spots_nav_privacy"] };
 for (const lang of LANGS) {

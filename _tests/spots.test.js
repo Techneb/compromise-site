@@ -41,6 +41,23 @@ for (const [str] of script.replace(/(^|\s)\/\/.*$/gm, "").matchAll(/"[^"\n]*"/g)
 // A language page reads the links /spots reads (the app writes /spots/fr…, GROUP_LINK.md).
 assert.ok(html.includes('.replace(/^\\/spots\\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/spots")'), "a language page reads the links /spots reads");
 for (const l of LANGS) assert.strictEqual(("/spots/" + l).replace(/^\/spots\/[a-z]{2}(-[A-Za-z0-9]+)?$/, "/spots"), "/spots", l);
+// One selected spot (owner, 2026-12-27): the app writes it with a trailing slash (/spots/, /spots/fr/), served from
+// spots/index.html and spots/fr/index.html, whose preview shows one spot; the top three keep /spots and /spots/fr,
+// served from spots.html and spots/fr.html. The host never sees the fragment, so only the path can tell them apart.
+const raw = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const keys = (page) => Object.fromEntries([...page.split("---\n")[1].matchAll(/^(spots_\w+): "(.*)"$/gm)].map((m) => [m[1], m[2]]));
+for (const lang of [""].concat(LANGS)) {
+  const top = raw(lang ? "spots/" + lang + ".html" : "spots.html"), one = raw(path.join("spots", lang, "index.html"));
+  assert.ok(top.includes("{% include spots.html %}") && new RegExp("^permalink: /spots" + (lang ? "/" + lang : "") + "$", "m").test(top), lang + ": the top three, served with no slash");
+  assert.ok(!/^permalink:/m.test(one), lang + ": one spot, served at the slash form");
+  const t = keys(top), o = keys(one);
+  assert.deepStrictEqual(Object.keys(t).sort(), Object.keys(o).sort(), lang + ": the two pages' keys");
+  for (const k of Object.keys(t)) if (!["spots_og_title", "spots_description", "spots_image_alt"].includes(k)) assert.strictEqual(t[k], o[k], lang + ": " + k);
+  assert.notStrictEqual(t.spots_og_title, o.spots_og_title, lang + ": one spot's preview must say so");
+  assert.ok(/^og_image: "og-card-spot\.png"$/m.test(one) && !/^og_image:/m.test(top), lang + ": one spot's picture");
+}
+assert.ok(fs.existsSync(path.join(root, "img", "og-card-spot.png")), "no one-spot picture");
+assert.ok(html.includes('content="https://compromise.alephb.uk/img/{{ page.og_image | default: "og-card-spots.png" }}"'), "the picture is the page's");
 // The app opens every language's page itself (universal links).
 const aasa = JSON.parse(fs.readFileSync(path.join(root, ".well-known", "apple-app-site-association"), "utf8"));
 assert.ok(aasa.applinks.details[0].components.some((c) => c["/"] === "/spots/*"), "the app does not open /spots/fr");

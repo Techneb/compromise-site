@@ -79,8 +79,13 @@ plain.forEach((f, n) => {
   assert.ok(!/^permalink:/m.test(vote), votes[n] + ": served at the slash form");
   const og = (page) => /^join_og_title: "(.*)"$/m.exec(page)[1];
   assert.notStrictEqual(og(vote), og(join), votes[n] + ": its preview must say it is a vote");
+  // The invite's picture carries its sentence in the page's language (owner, 2026-12-27); a vote keeps the plain one.
+  const picture = (/^og_image: "(og-card-invite-[A-Za-z-]+\.png)"$/m.exec(join) || [])[1];
+  assert.ok(picture && fs.existsSync(path.join(__dirname, "..", "img", picture)), f + ": no invite picture");
+  assert.ok(!/^og_image:/m.test(vote), votes[n] + ": a vote keeps the join picture");
 });
 
+assert.ok(html.includes('content="https://compromise.alephb.uk/img/{{ page.og_image | default: "og-card-join.png" }}"'), "the picture is the page's");
 // Suggestions close on Escape, on blur, on a press outside (touch keeps focus) and on Send, even while an answer is
 // still on its way (closing bumps `asked`, so a late answer is dropped); the list floats, so closing never moves Send.
 assert.ok(/address\.addEventListener\("keydown", function \(event\) \{\s*if \(event\.key === "Escape"\)[^\n]*closeSuggestions\(\)/.test(html), "Escape closes first, open or not");

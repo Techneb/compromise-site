@@ -88,8 +88,8 @@ footer a { color: var(--muted); }
     </header>
 
     <section>
-      <p>Compromise collects very little. There is no account,
-      no advertising and no third-party SDK. The developer receives only
+      <p>Compromise collects very little. There is no account
+      and no advertising. The only third-party SDK is Google’s, which shows photos of a place. The developer receives only
       anonymous usage counts, which you can turn off, the edits you choose
       to suggest for a place, and any feedback you send (below). None of these is linked to your Apple Account
       or used for tracking.</p>
@@ -102,6 +102,11 @@ footer a { color: var(--muted); }
         points of your group, to find places and compute travel times, as any
         use of Apple Maps does; with a terrace filter on, the area where you
         meet and the time, for the weather there.</span></li>
+        <li><span><strong>To Google</strong>, only when you open a place’s photos: the place’s name and
+        position, to find it on Google Maps and show Google’s card for it. Google also receives your IP
+        address and, as its SDK declares, a device identifier, your approximate location and how you use
+        the card, under its own <a href="https://policies.google.com/privacy">privacy policy</a>. Your
+        group’s names and starting points are never sent.</span></li>
         <li><span><strong>To a public data store</strong> (a static file host, Cloudflare R2): the
         rounded map cells near where your group will meet, to read pre-cut
         open map data — more places, and what is needed to tell a sunny
@@ -158,7 +163,8 @@ footer a { color: var(--muted); }
     <section aria-labelledby="stays">
       <h2 id="stays">What stays on your device</h2>
       <p>Your settings, your most recent addresses, the last address you gave
-      each named friend, and cached map data and travel times. Your contacts are read on the
+      each named friend, cached map data and travel times, and Google’s
+      identifiers for places whose photos you opened. Your contacts are read on the
       device, with your permission, to suggest names; only the name you pick
       is kept. Settings › Privacy › <em>Clear saved friends and addresses</em> erases the
       addresses.</p>
@@ -179,6 +185,13 @@ footer a { color: var(--muted); }
       <h2 id="sources">Data sources</h2>
       <p>Map and place data come from Apple and from open-data providers, each
       credited with its licence in the app under Settings › Data sources.</p>
+    </section>
+
+    <section aria-labelledby="google-maps">
+      <h2 id="google-maps">Google Maps terms</h2>
+      <p>The app includes Google Maps features and content. Using them is subject to the
+      <a href="https://maps.google.com/help/terms_maps/">Google Maps/Google Earth Additional Terms of
+      Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
     </section>
 
     <section aria-labelledby="contact">
